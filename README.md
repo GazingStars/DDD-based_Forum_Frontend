@@ -1,36 +1,166 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DDD-based Forum Frontend
 
-## Getting Started
+This repository contains the **frontend** for the project  
+**DDD-based_Forum_API_backend**, built using **Next.js App Router**, **server actions**, **React Server Components**, and a clean feature-based structure.
 
-First, run the development server:
+The project is still **in development**, and some features — particularly **administration tools** and **moderation features** — are not implemented yet.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+# Architecture Overview
+
+This frontend is tightly integrated with the backend, which follows  
+**Domain-Driven Design (DDD)** + **Clean Architecture**.  
+The frontend consumes the REST API and uses:
+
+- Server Components
+- Server Actions
+- HttpOnly cookies authentication via JWT
+- Modular feature-based folder structure
+
+---
+```txt
+├── app/                            # Next.js App Router pages & routes
+│   ├── (auth)/                     # Auth layouts & pages
+│   │   ├── login/
+│   │   └── register/
+│   ├── (forum)/                    # Main forum section
+│   │   ├── layout.tsx              # Forum layout
+│   │   ├── posts/                  # Post list and post pages
+│   │   │   ├── page.tsx            # All posts
+│   │   │   ├── create-post/
+│   │   │   │   └── page.tsx        # Create post page
+│   │   │   └── [id]/
+│   │   │       └── page.tsx        # Single post page
+│   │   ├── profile/                # Profile & user pages
+│   │   │   ├── page.tsx
+│   │   │   ├── posts/
+│   │   │   │   └── page.tsx        # User's posts
+│   │   │   └── [id]/
+│   │   │       └── page.tsx        # Public profile by ID
+│   │   ├── search/
+│   │   │   └── page.tsx
+│   ├── categories/                 # Categories list & category posts
+│   │   ├── page.tsx
+│   │   └── [slug]/
+│   │       └── page.tsx
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx                    # Home page
+│
+├── components/                     # Shared UI components
+│   ├── layout/                     # Layout components
+│   └── ui/                         # Reusable UI primitives (buttons, inputs)
+│
+├── features/                       # Feature-based modules
+│   ├── auth/
+│   ├── avatar/
+│   ├── categories/
+│   ├── comments/
+│   ├── likes/
+│   ├── posts/
+│   ├── search/
+│   └── user/
+│
+├── lib/                            # Utilities & helpers
+│   ├── api.ts
+│   ├── apiRequest.ts
+│   ├── config.ts
+│   ├── cookies.ts
+│   └── queryClient.ts
+│
+└── types/                          # Shared TypeScript models
+├── avatar.ts
+├── category.ts
+├── comment.ts
+├── CommentWithAuthor.ts
+├── post.ts
+├── PublicUser.ts
+└── user.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Authentication
 
-## Learn More
+Authentication is implemented using **JWT stored in HttpOnly cookies**.
 
-To learn more about Next.js, take a look at the following resources:
+Flow:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. User logs in → server action calls backend → receives JWT
+2. Frontend stores JWT in an HttpOnly cookie via `cookies().set()`
+3. All authenticated requests automatically include the cookie
+4. `apiFetch` injects `Authorization: Bearer <token>` on the server
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Feature Modules
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Each feature lives in `features/<feature-name>` and contains:
+
+- API functions
+- Client/server components
+- Server actions
+- Utilities
+
+Implemented features:
+
+### Posts
+Create, edit, view, list posts.
+
+### Comments
+Create, list, edit comments.
+
+### Likes
+Like/unlike posts and comments (server actions).
+
+### Profiles
+User profile, public profile, user posts.
+
+### Categories
+Category list, filtering posts by category.
+
+### Search
+Full-text search for posts & users.
+
+### Authentication
+Login, logout, register, get current user.
+
+### Not yet implemented
+- Moderator tools
+- Admin dashboard
+- User bans
+- Post/category management
+- User role management
+
+---
+# Tech Stack
+
+## Frontend
+- Next.js (App Router)
+- React Server Components
+- Server Actions
+- TypeScript
+- TailwindCSS
+- Feature-based architecture
+
+## Backend (Separate project)
+- Spring Boot 3.5
+- Spring Security (JWT)
+- PostgreSQL
+- JPA + Hibernate
+- Flyway
+- DDD + Clean Architecture
+
+Backend repository name:  
+**DDD-based_Forum_API_backend**
+
+### Install dependencies:
+
+npm install
+
+### Run development server:
+
+npm run dev

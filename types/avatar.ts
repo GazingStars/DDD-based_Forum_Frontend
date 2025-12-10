@@ -1,0 +1,6 @@
+export type Avatar = {
+  id: string;
+  fileName: string;
+  url: string;
+  uploadedAt: string;
+};
